@@ -62,7 +62,7 @@ const GRAPH = {
 
     {
       id: 'projects', label: 'Projects', kind: 'primary', image: 'assets/icons/projects.svg',
-      detail: { title: 'Projects', teaser: 'SecurIT, Talayot, Hypermove, Harness Dashboard', body: 'Click a connected node to see each project in depth.' }
+      detail: { title: 'Projects', teaser: 'Talayot, OpenLab, Proxffic, SecurIT, Hypermove, Harness', body: 'Click a connected node to see each project in depth.' }
     },
 
     {
@@ -172,10 +172,44 @@ const GRAPH = {
       detail: {
         title: 'Talayot', teaser: 'Personal project — SecurIT\'s successor, rebuilt as a self-hosted product',
         status: 'v2.0.0 released — actively developed, sole developer',
-        body: 'Self-hosted platform that turns the security reports a team already produces: https://talayot.eu — SBOM (CycloneDX/SPDX), Trivy, Grype, SonarQube, SARIF, Dependency-Check — into the evidence behind each software release: what was analysed, who decided what and why, and a frozen, hashed package to hand to the customer.',
+        body: 'Self-hosted platform that turns the security reports a team already produces — SBOM (CycloneDX/SPDX), Trivy, Grype, SonarQube, SARIF, Dependency-Check — into the evidence behind each software release: what was analysed, who decided what and why, and a frozen, hashed package to hand to the customer.',
         approach: 'Reports are recognised by their content, not their file name, and normalised into one findings model in PostgreSQL. Every finding is closed by a recorded decision — reason, author, expiry — rather than a status flag. A release freezes all of it into an evidence package: the findings, an SBOM, an OpenVEX document and the original reports, each with its SHA-256.',
         challenge: 'Evidence only counts if it cannot drift after the fact. A frozen release is immutable, anything discovered later is reported alongside it instead of rewriting it, and uploads are strictly allow-listed — a field the schema does not know is rejected with its exact path, not silently stored.',
-        stack: 'Python · Flask · TypeScript · PostgreSQL · Redis · Docker · Kubernetes', metric: 'Reads 10+ report formats · 7,600+ backend and 2,300+ frontend tests behind a single gate · read-only public demo'
+        stack: 'Python · Flask · TypeScript · PostgreSQL · Redis · Docker · Kubernetes', metric: 'Reads 10+ report formats · 7,600+ backend and 2,300+ frontend tests behind a single gate · read-only public demo',
+        links: [
+          { label: 'talayot.eu', url: 'https://talayot.eu' }
+        ]
+      }
+    },
+
+    {
+      id: 'openlab', label: 'OpenLab', kind: 'secondary', image: 'assets/icons/openlab.svg',
+      detail: {
+        title: 'OpenLab', teaser: 'Personal project — a local workbench to measure coding agents and models with evidence',
+        status: 'Actively developed — sole developer, public demo',
+        body: 'A workbench that runs entirely on your own machine and answers four questions with evidence: what your coding-agent sessions cost and how often they pass, whether a change to an agent improves its results, which local model answers better (Ollama), and which instructions, skills and hooks a repository loads into an agent. Agent profiles run in Docker; the examples cover LangGraph, LangChain and PyTorch.',
+        approach: 'The Python package has no runtime dependencies beyond the standard library, and one command (`olab`) serves the workbench and drives every evaluation, so it installs wherever an agent runs. The interface is bilingual (Spanish and English) and built with plain TypeScript and esbuild.',
+        stack: 'Python · TypeScript · Docker · Ollama',
+        metric: '2,290 automated tests · everything runs locally',
+        links: [
+          { label: 'Public demo', url: 'https://open-lab-demo.vercel.app/' }
+        ]
+      }
+    },
+
+    {
+      id: 'proxffic', label: 'Proxffic', kind: 'secondary', image: 'assets/icons/proxffic.svg',
+      detail: {
+        title: 'Proxffic', teaser: 'GDG Mallorca hackathon — a real-time traffic control centre for Palma and Mallorca',
+        status: 'Open source (MIT) — public demo',
+        body: 'Simulates the road network of Palma and the rest of Mallorca, detects bottlenecks, regulates traffic lights (manual, fast discharge of a saturated junction, queue-pressure adaptive and corridor green waves) and diverts traffic with variable message signs, across five scenarios from the morning rush to rain on the Ma-20. An installable citizen view shows live alerts, says who ordered each diversion and hands the alternative route to Google Maps or Apple Maps, and from the phone to Android Auto or CarPlay.',
+        approach: 'With a Google key, each corridor follows the real street geometry from the Routes API, split into normal, slow and jammed stretches, and the measured delay feeds the simulation. Without one, a vector map of its own keeps the demo working for anyone, with no sign-up.',
+        stack: 'TypeScript · React · Vite · Express · WebSockets · Google Maps Platform',
+        links: [
+          { label: 'Control panel', url: 'https://proxffic.vercel.app' },
+          { label: 'Citizen view', url: 'https://proxffic.vercel.app/ciutada/' },
+          { label: 'Source on GitHub', url: 'https://github.com/marcmassa/proxffic' }
+        ]
       }
     },
 
@@ -210,7 +244,7 @@ const GRAPH = {
       detail: {
         title: 'Harness SDD Framework', teaser: 'The methodology this very portfolio was built with — and this is a live example of it',
         status: 'Open-source — living methodology, used to build this site',
-        body: 'An open-source template for structuring a repo so AI agents can work in it autonomously, traceably, and verifiably — combining four ideas: Harness Engineering (the repo IS the system — AGENTS.md, specs/, progress/ as shared memory instead of a person\'s head or a chat log), Spec-Driven Development (no code before requirements → design → tasks are written and approved), a Human-in-the-Loop gate (a human reviews and approves every spec before implementation starts — no exceptions, even when the agent disagrees), and Context Engineering (state lives on disk, not in the conversation — a new session reads one distilled file instead of re-deriving history from a growing transcript, which keeps inference cost flat instead of scaling with conversation length). It also standardizes on the emerging AGENTS.md convention for cross-CLI agent instructions, with subagents (harness/spec-author/implementer/reviewer), skills loaded via progressive disclosure, and lifecycle hooks — one manifest (`agentic.json`) rendered into whichever CLI is actually running (Claude Code, Gemini CLI, opencode). This site is a live example, not a demo: every round of feedback in this conversation became a spec update in `specs/portfolio-site/`, reviewed before I (the agent) touched the code — including a local/global steering pilot — `portfolio/` carries its own local guardrails on top of the project\'s global rules.',
+        body: 'An open-source template for structuring a repo so AI agents can work in it autonomously, traceably, and verifiably — combining four ideas: Harness Engineering (the repo IS the system — AGENTS.md, specs/, progress/ as shared memory instead of a person\'s head or a chat log), Spec-Driven Development (no code before requirements → design → tasks are written and approved), a Human-in-the-Loop gate (a human reviews and approves every spec before implementation starts — no exceptions, even when the agent disagrees), and Context Engineering (state lives on disk, not in the conversation — a new session reads one distilled file instead of re-deriving history from a growing transcript, which keeps inference cost flat instead of scaling with conversation length). It also standardizes on the emerging AGENTS.md convention for cross-CLI agent instructions, with subagents (harness/spec-author/implementer/reviewer), skills loaded via progressive disclosure, and lifecycle hooks — one manifest (`agentic.json`) rendered into whichever CLI is actually running (Claude Code, Codex, Cursor, Gemini CLI, opencode, Antigravity). This site is a live example, not a demo: every round of feedback in this conversation became a spec update in `specs/portfolio-site/`, reviewed before I (the agent) touched the code — including a local/global steering pilot — `portfolio/` carries its own local guardrails on top of the project\'s global rules.',
         stack: 'Bash · JSON manifest · Python renderer',
         diagrams: [
           { src: 'assets/diagrams/harness-engineering.svg', caption: 'Harness Engineering — the four pillars' },
@@ -220,7 +254,8 @@ const GRAPH = {
           { src: 'assets/diagrams/agent-architecture.svg', caption: 'AI agent standards — AGENTS.md, subagents, hooks' }
         ],
         links: [
-          { label: 'Harness Dashboard (companion VS Code extension)', url: 'https://open-vsx.org/extension/marcmassacapo/harness-dashboard-vscode' }
+          { label: 'Harness Dashboard (companion VS Code extension)', url: 'https://open-vsx.org/extension/marcmassacapo/harness-dashboard-vscode' },
+          { label: 'Source on GitHub', url: 'https://github.com/marcmassa/harness-sdd-template' }
         ]
       }
     },
@@ -413,6 +448,8 @@ const GRAPH = {
 
     { source: 'projects', target: 'securit' },
     { source: 'projects', target: 'talayot' },
+    { source: 'projects', target: 'openlab' },
+    { source: 'projects', target: 'proxffic' },
     { source: 'projects', target: 'hypermove' },
     { source: 'projects', target: 'harness' },
     { source: 'projects', target: 'kiro' },
