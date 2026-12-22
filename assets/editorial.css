@@ -127,3 +127,14 @@ body { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column;
       transparent calc(var(--guide-outer,0px) + 1px)),
     radial-gradient(ellipse at center,var(--surface),var(--bg) 75%);
 }
+/* Local artwork shares the selected Edition in both graph and List views. */
+.project-poster {margin:16px 0 20px;}
+.project-poster a {display:block;border:1px solid var(--graph-stroke);border-radius:3px;background:var(--surface);text-decoration:none!important;overflow:hidden;}
+.project-poster-image {width:100%;height:auto;display:block;}
+.poster-link-label {display:block;padding:9px 12px;color:var(--ink);font:600 12px/1.3 system-ui;}
+.project-poster a:hover .poster-link-label {text-decoration:underline;color:var(--teal);}
+.technical-gallery .card-diagram-fig {margin:18px 0 23px;}
+.technical-gallery .card-diagram {border-radius:3px;border-color:var(--graph-stroke);background:var(--surface);}
+.technical-gallery figcaption {display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;text-align:left;color:var(--ink);font:600 12px/1.4 system-ui;margin-top:8px;}
+.technical-gallery figcaption a {color:var(--teal);white-space:nowrap;}
+.technical-gallery .diagram-description {font:400 12px/1.5 system-ui;color:var(--ink-soft);margin:7px 0 0;}
