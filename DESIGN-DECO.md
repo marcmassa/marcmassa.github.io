@@ -15,3 +15,17 @@ Brand logo images are approval-stage sketches: Artdeco MN-inspired for A, SF Ame
 Preview from repository root: `python3 -m http.server 8000`; open http://localhost:8000. Load the graph and select Editorial/Industrial; use Graph/List and keyboard arrows, focus and skip link.
 
 Offline dependency delivery: exact existing versions (Cytoscape 3.34.0, WebCola 3.4.0, Cytoscape-Cola 2.5.1) are now served locally from assets/vendor with their respective license notices. The CDN links were replaced without changing library versions. No network is needed for the graph itself. External links still require Internet access.
+
+## Overview viewport regression
+
+The Overview guide rings are rendered relative to the hub and primary-node radius, using Cytoscape's current pan and zoom. The outer corner frame stays fixed to the graph panel; its height is the actual remaining viewport after the wrapping header, with a minimum height for narrow/short screens. Overview nodes are not individually draggable so the radial arrangement stays intact; panning/zooming and full-graph node dragging remain supported. Pointer leave, background tap, pan/zoom and window blur clear stale hover emphasis. Returning from List uses the same fit policy as opening Overview.
+
+Optional offline Chromium smoke test (no runtime dependency added):
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/overview_viewport.py
+```
+
+Set `CHROMIUM_EXECUTABLE` if supplying a compatible Chromium binary, and `OVERVIEW_SCREENSHOTS` to save local visual evidence. The test checks ring center/radius after pan and zoom, viewport/frame sizing, hover clearing, List/Graph and detail closure, and full-graph restoration at four desktop/mobile viewport and theme/motion combinations.

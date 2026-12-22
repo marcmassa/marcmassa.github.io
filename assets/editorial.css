@@ -30,7 +30,7 @@
   --shadow: 0 16px 40px #09070b70;
 }
 html,body {min-height:100%;height:auto;}
-body { min-height:100vh; display:flex; flex-direction:column; }
+body { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
 #site-header {
   position:relative; padding:24px clamp(18px,3vw,48px) 25px; gap:28px;
   border-bottom:3px double var(--graph-stroke); background:var(--bg);
@@ -50,9 +50,9 @@ body { min-height:100vh; display:flex; flex-direction:column; }
 .view-tabs {padding:2px;gap:2px;background:var(--surface);border:1px solid var(--graph-stroke);border-radius:3px;box-shadow:none;backdrop-filter:none;}
 .view-tab {padding:8px 13px;border-radius:1px;color:var(--ink);backdrop-filter:none;}
 .view-tab.active {background:var(--accent-fill);color:var(--accent-ink);}
-#graph-panel {position:relative;flex:1 0 auto;min-height:560px;height:calc(100vh - 143px);}
+#graph-panel {position:relative;flex:1 0 560px;min-height:560px;height:auto;}
 #graph-panel::after {content:"";position:absolute;inset:12px;pointer-events:none;border:1px solid var(--border);clip-path:polygon(0 0,100% 0,100% 24px,calc(100% - 24px) 24px,calc(100% - 24px) 0,24px 0,24px 24px,0 24px,0 100%,24px 100%,24px calc(100% - 24px),calc(100% - 24px) calc(100% - 24px),calc(100% - 24px) 100%,100% 100%,100% 0,0 0);}
-#cy {background:radial-gradient(ellipse at center,var(--surface),var(--bg) 75%);}
+#cy {position:absolute;inset:0; background:radial-gradient(ellipse at center,var(--surface),var(--bg) 75%);}
 .graph-heading {position:absolute;left:34px;right:34px;top:24px;z-index:3;display:flex;justify-content:space-between;gap:10px;pointer-events:none;}
 .graph-hint{color:var(--ink-soft);font:11px/1.5 var(--mono);}
 #node-icons-layer img {border-radius:50%;}
@@ -83,7 +83,7 @@ body { min-height:100vh; display:flex; flex-direction:column; }
   .brand-logo {width:66px;}
   #site-header .brand {font-size:clamp(23px,6vw,32px);}
   #site-header .intro {font-size:14px;}
-  #graph-panel {min-height:500px;height:calc(100svh - 200px);}
+  #graph-panel {flex-basis:500px;min-height:500px;height:auto;}
   .graph-heading{left:22px;right:22px;top:20px;}
   .graph-hint {font-size:9px;max-width:145px;text-align:right;}
   .focus-overlay.open {overflow-y:auto;justify-content:flex-start;padding:64px 10px 24px;}
@@ -113,8 +113,17 @@ body { min-height:100vh; display:flex; flex-direction:column; }
     linear-gradient(var(--graph-stroke),var(--graph-stroke)) right bottom/1px 28px;
   background-repeat:no-repeat;
 }
+/* The rings live in rendered graph coordinates, not viewport percentages.
+   Pan and zoom update their center and radii without moving the fixed frame. */
 #graph-panel[data-overview="true"] #cy {
   background:
-    radial-gradient(circle closest-side at center,transparent 48%,color-mix(in srgb,var(--border),transparent 40%) 48.3%,transparent 48.6%,transparent 76%,color-mix(in srgb,var(--border),transparent 35%) 76.3%,transparent 76.6%),
+    radial-gradient(circle at var(--guide-x,50%) var(--guide-y,50%),
+      transparent calc(var(--guide-inner,0px) - 1px),
+      color-mix(in srgb,var(--border),transparent 40%) var(--guide-inner,0px),
+      transparent calc(var(--guide-inner,0px) + 1px)),
+    radial-gradient(circle at var(--guide-x,50%) var(--guide-y,50%),
+      transparent calc(var(--guide-outer,0px) - 1px),
+      color-mix(in srgb,var(--border),transparent 35%) var(--guide-outer,0px),
+      transparent calc(var(--guide-outer,0px) + 1px)),
     radial-gradient(ellipse at center,var(--surface),var(--bg) 75%);
 }
