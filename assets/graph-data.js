@@ -6,7 +6,7 @@
 const GRAPH = {
   nodes: [
     {
-      id: 'hub', label: 'Marc Massa Capó', kind: 'hub', image: 'assets/memoji.png',
+      id: 'hub', label: 'Marc Massa Capó', kind: 'hub', image: 'assets/brand/hub.png',
       detail: {
         title: 'Marc Massa Capó', teaser: 'Senior AI Automation Engineer',
         body: 'Palma de Mallorca · Remote. Building the infrastructure that lets AI agents run in production, not just demos.'
@@ -16,8 +16,8 @@ const GRAPH = {
     {
       id: 'about', label: 'About', kind: 'primary', image: 'assets/icons/about.svg',
       detail: {
-        title: 'About', teaser: 'DevOps → AI Automation Engineer',
-        body: '5+ years in cloud infrastructure and automation. Senior DevOps & Platform Engineer specializing in Multi-Agent Systems, LLM security, and GenAI platform engineering — now deliberately transitioning toward AI Automation engineer as part of a natural evolution from my previous experience. Hands-on production experience with microservices and monoliths, AI services like Gemini Enterprise and implementing CI/CD platforms, not just certifications.'
+        title: 'About', teaser: 'Senior AI Automation Engineer · Platform Engineering',
+        body: '5+ years in cloud infrastructure and automation. Senior DevOps & Platform Engineer specializing in Multi-Agent Systems, LLM security, and GenAI platform engineering — now applying that platform experience as a Senior AI Automation Engineer. Hands-on production experience with microservices and monoliths, AI services like Gemini Enterprise and implementing CI/CD platforms, not just certifications.'
       }
     },
 

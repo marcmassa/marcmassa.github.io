@@ -35,6 +35,46 @@ document.addEventListener('DOMContentLoaded', function () {
     try { cytoscape.use(cytoscapeCola); } catch (e) { /* already registered */ }
   }
 
+  function token(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+  function graphStyle() {
+    return [
+        { selector: 'edge', style: {
+            'width': 1.4, 'line-color': token('--graph-edge'), 'curve-style': 'haystack', 'haystack-radius': 0
+        }},
+        { selector: 'node', style: {
+            'label': 'data(label)', 'color': token('--graph-label'),
+            'font-family': '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+            'font-size': 12, 'text-valign': 'bottom', 'text-margin-y': 6, 'text-outline-width': 0,
+            'border-width': 2,
+            'transition-property': 'opacity, border-width', 'transition-duration': 150
+        }},
+        { selector: 'node[kind = "hub"]', style: {
+            'width': 92, 'height': 92,
+            'background-color': token('--brand'), 'border-color': token('--graph-stroke'),
+            'font-size': 15, 'font-weight': 700, 'color': token('--graph-label'), 'font-family': "'Space Grotesk', sans-serif"
+        }},
+        { selector: 'node[kind = "primary"]', style: {
+            'width': 58, 'height': 58,
+            'background-color': token('--graph-fill'), 'border-color': token('--graph-leaf'), 'color': token('--graph-label'), 'font-weight': 'bold'
+        }},
+        { selector: 'node[kind = "secondary"]', style: {
+            'width': 44, 'height': 44,
+            'background-color': token('--graph-fill'), 'border-color': token('--graph-stroke'), 'color': token('--graph-label')
+        }},
+        { selector: 'node[?flagship]', style: { 'width': 56, 'height': 56, 'border-width': 3 } },
+        { selector: 'node[kind = "leaf"]', style: {
+            'width': 18, 'height': 18, 'background-color': token('--graph-leaf'), 'border-color': token('--teal'), 'font-size': 10
+        }},
+        { selector: 'node[kind = "link"]', style: {
+            'width': 20, 'height': 20, 'background-color': token('--graph-link'), 'border-color': token('--graph-stroke'), 'font-size': 10
+        }},
+        { selector: '.dim', style: { 'opacity': 0.15 } },
+        { selector: '.highlight', style: { 'border-width': 4, 'opacity': 1 } }
+      ];
+  }
+
   let cy;
   whenImagesReady(() => {
     cy = cytoscape({
@@ -43,41 +83,10 @@ document.addEventListener('DOMContentLoaded', function () {
       minZoom: 0.22,
       maxZoom: 2.5,
       wheelSensitivity: 0.25,
-      style: [
-        { selector: 'edge', style: {
-            'width': 1.4, 'line-color': '#2a3550', 'curve-style': 'haystack', 'haystack-radius': 0
-        }},
-        { selector: 'node', style: {
-            'label': 'data(label)', 'color': '#ADB5C4',
-            'font-family': '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-            'font-size': 11, 'text-valign': 'bottom', 'text-margin-y': 6, 'text-outline-width': 0,
-            'border-width': 2,
-            'transition-property': 'opacity, border-width', 'transition-duration': 150
-        }},
-        { selector: 'node[kind = "hub"]', style: {
-            'width': 92, 'height': 92,
-            'background-color': '#12314a', 'border-color': '#c98500',
-            'font-size': 15, 'font-weight': 700, 'color': '#ECEAE3', 'font-family': "'Space Grotesk', sans-serif"
-        }},
-        { selector: 'node[kind = "primary"]', style: {
-            'width': 58, 'height': 58,
-            'background-color': '#12314a', 'border-color': '#199e70', 'color': '#ECEAE3', 'font-weight': 'bold'
-        }},
-        { selector: 'node[kind = "secondary"]', style: {
-            'width': 44, 'height': 44,
-            'background-color': '#12314a', 'border-color': '#c98500', 'color': '#ECEAE3'
-        }},
-        { selector: 'node[?flagship]', style: { 'width': 56, 'height': 56, 'border-width': 3 } },
-        { selector: 'node[kind = "leaf"]', style: {
-            'width': 18, 'height': 18, 'background-color': '#199e70', 'border-color': '#0f7a56', 'font-size': 10
-        }},
-        { selector: 'node[kind = "link"]', style: {
-            'width': 20, 'height': 20, 'background-color': '#6E7887', 'border-color': '#4d5566', 'font-size': 10
-        }},
-        { selector: '.dim', style: { 'opacity': 0.15 } },
-        { selector: '.highlight', style: { 'border-width': 4, 'opacity': 1 } }
-      ],
-      layout: (colaAvailable && !reduceMotion)
+      style: graphStyle(),
+      layout: { name: 'preset', fit: false }
+    });
+    const fullOptions = (colaAvailable && !reduceMotion)
         ? { name: 'cola', animate: true, infinite: true, avoidOverlap: true,
             // Tuned for ~47 nodes (2026-08-22) — the original 8px/80px spacing
             // was set for a ~26-node graph and caused constant jitter as the
@@ -96,15 +105,60 @@ document.addEventListener('DOMContentLoaded', function () {
             fit: false,
             unconstrIter: 20, userConstIter: 20, allConstIter: 20
           }
-        : { name: 'cose', animate: !reduceMotion, idealEdgeLength: 90, nodeRepulsion: 12000, padding: 60 }
+        : { name: 'cose', animate: !reduceMotion, idealEdgeLength: 90, nodeRepulsion: 12000, padding: 60 };
+    let fullLayout = null;
+    let fitTimer = null;
+    document.addEventListener('brand-theme-change', () => {
+      if (cy) cy.style().fromJson(graphStyle()).update();
     });
-    // One-time initial fit only — let the user's own zoom/pan take over after
-    // the layout has had a moment to settle from its starting positions.
-    if (colaAvailable && !reduceMotion) {
-      setTimeout(() => cy.fit(undefined, 50), 900);
-    }
     setupIconLayer();
     wireInteraction();
+
+    const scope = document.getElementById('graph-scope');
+    let overview = window.matchMedia('(max-width: 760px)').matches;
+    const visibleGraph = () => cy.elements(':visible');
+    let fullPositions = null;
+    function fitVisible() {
+      if (!document.getElementById('graph-panel').hidden) cy.fit(visibleGraph(), window.matchMedia('(max-width: 760px)').matches ? 30 : 64);
+    }
+    function applyScope() {
+      if (fitTimer !== null) clearTimeout(fitTimer);
+      if (fullLayout) { fullLayout.stop(); fullLayout = null; }
+      cy.batch(() => {
+        cy.elements().removeClass('dim highlight');
+        cy.nodes().forEach(n => {
+          const kind = n.data('kind');
+          n.style('display', overview && kind !== 'primary' && kind !== 'hub' ? 'none' : 'element');
+        });
+        if (overview) {
+          if (!fullPositions) fullPositions = Object.fromEntries(cy.nodes().map(n => [n.id(), {...n.position()}]));
+          const primary = cy.nodes('[kind="primary"]');
+          const radius = window.matchMedia('(max-width: 760px)').matches ? 145 : 225;
+          cy.getElementById('hub').position({x:0,y:0});
+          primary.forEach((n,i) => {
+            const angle = -Math.PI/2 + i * 2*Math.PI/primary.length;
+            n.position({x:radius*Math.cos(angle),y:radius*Math.sin(angle)});
+          });
+        } else if (fullPositions) {
+          cy.nodes().forEach(n => n.position(fullPositions[n.id()]));
+          fullPositions = null;
+        }
+      });
+      scope.textContent = 'Overview';
+      scope.setAttribute('aria-pressed', String(overview));
+      document.getElementById('graph-panel').dataset.overview = String(overview);
+      if (overview) {
+        fitVisible();
+      } else {
+        fullLayout = cy.layout(fullOptions);
+        fullLayout.one('layoutready', fitVisible);
+        fullLayout.run();
+        // Keep the original one-time settle/fit; never fight manual zoom.
+        if (colaAvailable && !reduceMotion) fitTimer = setTimeout(fitVisible, 900);
+      }
+    }
+    scope.addEventListener('click', () => { overview = !overview; applyScope(); });
+    applyScope();
   });
 
   function setupIconLayer() {
@@ -130,6 +184,7 @@ document.addEventListener('DOMContentLoaded', function () {
         img.style.width = size + 'px';
         img.style.height = size + 'px';
         img.style.opacity = n.hasClass('dim') ? 0.15 : 1;
+        img.style.display = n.visible() ? '' : 'none';
       });
     }
     cy.on('render', sync);
@@ -292,12 +347,15 @@ document.addEventListener('DOMContentLoaded', function () {
       lastFocused = evt && evt.originalEvent ? evt.originalEvent.target : document.activeElement;
       stack = [nodeId];
       render();
+      // A canvas mouseout is not guaranteed when the overlay takes focus.
+      cy.elements().removeClass('dim highlight');
       overlay.classList.add('open');
       if (cy) { cy.userPanningEnabled(false); cy.userZoomingEnabled(false); }
       focusClose.focus();
     }
     function closeFocus() {
       overlay.classList.remove('open');
+      if (cy) cy.elements().removeClass('dim highlight');
       stack = [];
       if (cy) { cy.userPanningEnabled(true); cy.userZoomingEnabled(true); }
       if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
@@ -335,6 +393,6 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('resize', () => { if (cy) cy.resize(); });
     // R10: the graph panel can be hidden/shown via the Graph/List tabs — Cytoscape
     // needs an explicit resize+fit when its container goes from display:none back to visible.
-    document.addEventListener('graph-panel-shown', () => { if (cy) { cy.resize(); cy.fit(undefined, 30); } });
+    document.addEventListener('graph-panel-shown', () => { if (cy) { cy.resize(); cy.fit(cy.elements(':visible'), 54); } });
   }
 });

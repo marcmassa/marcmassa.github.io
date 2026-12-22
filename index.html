@@ -1,36 +1,45 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-brand="editorial">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/brand/favicon.png">
 <title>Marc Massa Capó</title>
-<meta name="description" content="Marc Massa Capó — DevOps Engineer transitioning into AI Platform & Agent Systems Architecture. Interactive portfolio.">
+<meta name="description" content="Marc Massa Capó — Senior AI Automation Engineer. Agent workflows, evaluation and platform engineering.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/editorial.css">
 </head>
 <body>
 
 <a class="skip-link" href="#accessible-content">Skip the interactive graph — go straight to a plain-text version of this content</a>
 
 <header id="site-header">
-  <div class="brand-block">
-    <span class="brand">Marc Massa Capó</span>
-    <span class="role">Sr. AI Automation Engineer <em>(DevOps & Platform)</em></span> </span>
-    <p class="intro">Palma de Mallorca · Remote. Building the infrastructure that lets AI agents run in production, not just demos.</p>
+  <div class="brand-lockup">
+    <img id="brand-logo" class="brand-logo" src="assets/brand/editorial.png" alt="">
+    <div class="brand-block">
+      <span class="brand-kicker">ENGINEERING IN PRACTICE · PALMA DE MALLORCA</span>
+      <span class="brand">Marc Massa Capó</span>
+      <span class="role">Senior AI Automation Engineer</span>
+    </div>
   </div>
   <div class="header-right">
-    <span class="hint">Hover a node for a preview · click to open</span>
-    <div class="view-tabs" role="tablist" aria-label="View mode">
-      <span class="view-tabs-glow" aria-hidden="true"></span>
-      <button role="tab" id="tab-graph" aria-selected="true" aria-controls="graph-panel" class="view-tab active">Graph</button>
-      <button role="tab" id="tab-list" aria-selected="false" aria-controls="accessible-content" tabindex="-1" class="view-tab">List</button>
+    <p class="intro">I build agent systems that can be trusted to ship.<br><span>Agent workflows · Evaluation · Platform engineering</span></p>
+    <div class="brand-controls">
+      <label class="theme-label" for="brand-theme">Edition</label>
+      <select id="brand-theme" aria-label="Visual edition">
+        <option value="editorial">Editorial</option>
+        <option value="industrial">Industrial</option>
+      </select>
+      <div class="view-tabs" role="tablist" aria-label="View mode">
+        <button role="tab" id="tab-graph" aria-selected="true" aria-controls="graph-panel" class="view-tab active">Graph</button>
+        <button role="tab" id="tab-list" aria-selected="false" aria-controls="accessible-content" tabindex="-1" class="view-tab">List</button>
+      </div>
     </div>
   </div>
 </header>
 
 <div id="graph-panel" role="tabpanel" aria-labelledby="tab-graph">
+  <div class="graph-heading"><span class="graph-eyebrow">01 / EXPLORE THE SYSTEM</span><div class="graph-tools"><span class="graph-hint">Drag to explore · Select a node for details</span><button type="button" id="graph-scope" aria-pressed="false">Overview</button></div></div>
   <div id="cy" role="img" aria-label="Interactive mind-map of Marc's projects and skills. This graph is decorative navigation — all its content is also available in the List view."></div>
   <div id="node-icons-layer" aria-hidden="true"></div>
   <div id="tooltip" class="tooltip" aria-hidden="true"></div>
@@ -51,74 +60,14 @@
 <!-- R10 (revised 2026-08-22): a real ARIA tabpanel now, not just a scroll-past fallback —
      reachable via the Graph/List tabs above, so switching views needs no scrolling. -->
 <main id="accessible-content" role="tabpanel" aria-labelledby="tab-list" hidden>
-  <h1 class="visually-hidden">Marc Massa Capó — full content (list view)</h1>
+  <h1 id="list-heading" tabindex="-1">Explore my work</h1>
 </main>
 
-<script>
-(function(){
-  var tabGraph = document.getElementById('tab-graph');
-  var tabList = document.getElementById('tab-list');
-  var glow = document.querySelector('.view-tabs-glow');
-  var graphPanel = document.getElementById('graph-panel');
-  var listPanel = document.getElementById('accessible-content');
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var TRANSITION_MS = reduceMotion ? 0 : 260;
+<script src="assets/brand-ui.js"></script>
 
-  function moveGlow(toGraph) {
-    var target = toGraph ? tabGraph : tabList;
-    glow.style.width = target.offsetWidth + 'px';
-    glow.style.left = target.offsetLeft + 'px';
-  }
-  // Note (2026-08-23): there used to be a second, independently-timed pulse
-  // (scale) animation layered on top of the slide here. Two animations with
-  // different durations/easings fighting on the same tiny element produced an
-  // intermittent wobble that was hard to pin down in a screenshot. Removed —
-  // the slide transition alone (with a spring easing) is the whole effect now.
-
-  function show(which) {
-    var toGraph = which === 'graph';
-    tabGraph.setAttribute('aria-selected', String(toGraph));
-    tabList.setAttribute('aria-selected', String(!toGraph));
-    tabGraph.tabIndex = toGraph ? 0 : -1;
-    tabList.tabIndex = toGraph ? -1 : 0;
-    tabGraph.classList.toggle('active', toGraph);
-    tabList.classList.toggle('active', !toGraph);
-    moveGlow(toGraph);
-
-    var showEl = toGraph ? graphPanel : listPanel;
-    var hideEl = toGraph ? listPanel : graphPanel;
-    if (showEl.hidden) {
-      showEl.hidden = false;
-      showEl.classList.add('view-fade-in');
-      // force layout so the browser registers the starting state before we animate
-      void showEl.offsetWidth;
-      requestAnimationFrame(function(){ showEl.classList.remove('view-fade-in'); });
-    }
-    hideEl.classList.add('view-fade-out');
-    setTimeout(function(){
-      hideEl.hidden = true;
-      hideEl.classList.remove('view-fade-out');
-      if (toGraph) document.dispatchEvent(new CustomEvent('graph-panel-shown'));
-    }, TRANSITION_MS);
-  }
-  tabGraph.addEventListener('click', function(){ show('graph'); });
-  tabList.addEventListener('click', function(){ show('list'); });
-  [tabGraph, tabList].forEach(function(tab, i, arr){
-    tab.addEventListener('keydown', function(e){
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        arr[i === 0 ? 1 : 0].focus();
-        show(i === 0 ? 'list' : 'graph');
-      }
-    });
-  });
-  window.addEventListener('resize', function(){ moveGlow(!graphPanel.hidden); });
-  moveGlow(true);
-})();
-</script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.34.0/cytoscape.min.js"></script>
-<script src="https://unpkg.com/webcola@3.4.0/WebCola/cola.min.js"></script>
-<script src="https://unpkg.com/cytoscape-cola@2.5.1/cytoscape-cola.js"></script>
+<script src="assets/vendor/cytoscape.min.js"></script>
+<script src="assets/vendor/cola.min.js"></script>
+<script src="assets/vendor/cytoscape-cola.js"></script>
 <script src="assets/graph-data.js"></script>
 <script src="assets/accessible-content.js"></script>
 <script src="assets/graph.js"></script>
