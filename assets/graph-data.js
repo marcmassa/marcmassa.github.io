@@ -170,6 +170,7 @@ const GRAPH = {
     {
       id: 'talayot', label: 'Talayot', kind: 'secondary', flagship: true, image: 'assets/icons/talayot-mark-small.svg',
       detail: {
+        diagrams: [ { src: 'assets/diagrams/talayot-evidence.svg', caption: 'Talayot — release evidence', description: 'Existing scanner reports are normalized into one findings model, findings are closed by recorded decisions, and the release freezes the findings, SBOM, OpenVEX and original reports in a hashed evidence package.' } ],
         title: 'Talayot', teaser: 'Personal project — SecurIT\'s successor, rebuilt as a self-hosted product',
         status: 'v2.0.0 released — actively developed, sole developer',
         body: 'Self-hosted platform that turns the security reports a team already produces — SBOM (CycloneDX/SPDX), Trivy, Grype, SonarQube, SARIF, Dependency-Check — into the evidence behind each software release: what was analysed, who decided what and why, and a frozen, hashed package to hand to the customer.',
@@ -185,6 +186,7 @@ const GRAPH = {
     {
       id: 'openlab', label: 'OpenLab', kind: 'secondary', image: 'assets/icons/openlab.svg',
       detail: {
+        diagrams: [ { src: 'assets/diagrams/openlab-evaluation.svg', caption: 'OpenLab — local evaluation capabilities', description: 'Four independent capabilities: measure agent sessions, evaluate changes, compare local models, and inspect the repository context loaded by an agent.' } ],
         title: 'OpenLab', teaser: 'Personal project — a local workbench to measure coding agents and models with evidence',
         status: 'Actively developed — sole developer, public demo',
         body: 'A workbench that runs entirely on your own machine and answers four questions with evidence: what your coding-agent sessions cost and how often they pass, whether a change to an agent improves its results, which local model answers better (Ollama), and which instructions, skills and hooks a repository loads into an agent. Agent profiles run in Docker; the examples cover LangGraph, LangChain and PyTorch.',
@@ -200,6 +202,8 @@ const GRAPH = {
     {
       id: 'proxffic', label: 'Proxffic', kind: 'secondary', image: 'assets/icons/proxffic.svg',
       detail: {
+        poster: { editorial: 'assets/project-cards/project-map-light.png', industrial: 'assets/project-cards/project-map-dark.png', url: 'https://github.com/marcmassa/proxffic' },
+        diagrams: [ { src: 'assets/diagrams/proxffic-simulation.svg', caption: 'Proxffic — conceptual mobility simulation', description: 'Road network and scenario inputs feed the simulator; control options include traffic light policies and diversions, and the citizen view displays simulated alerts and alternative-route links. This is a prototype, not a deployed traffic-control system.' } ],
         title: 'Proxffic', teaser: 'GDG Mallorca hackathon — a real-time traffic control centre for Palma and Mallorca',
         status: 'Open source (MIT) — public demo',
         body: 'Simulates the road network of Palma and the rest of Mallorca, detects bottlenecks, regulates traffic lights (manual, fast discharge of a saturated junction, queue-pressure adaptive and corridor green waves) and diverts traffic with variable message signs, across five scenarios from the morning rush to rain on the Ma-20. An installable citizen view shows live alerts, says who ordered each diversion and hands the alternative route to Google Maps or Apple Maps, and from the phone to Android Auto or CarPlay.',
@@ -228,6 +232,8 @@ const GRAPH = {
     {
       id: 'harness', label: 'Harness Dashboard', kind: 'secondary', image: 'assets/icons/harness.svg',
       detail: {
+        poster: { editorial: 'assets/project-cards/project-graph-light.png', industrial: 'assets/project-cards/project-graph-dark.png', url: 'https://github.com/marcmassa/harness-manager' },
+        diagrams: [ { src: 'assets/diagrams/harness-dashboard.svg', caption: 'Harness Dashboard — architecture visibility', description: 'The developer opens a workspace, discovers agent architecture and specifications, visualizes relationships in the IDE, and navigates to source and specs for review.' } ],
         title: 'Harness Dashboard', teaser: 'Creator & maintainer — 2.3k+ installs on Open-VSX',
         status: 'Open-source — actively maintained',
         body: 'VS Code/IDE extension for visualizing and developing AI architectures on a graphical whiteboard. Part of the open-source Harness SDD Framework — a spec-driven development template for structured AI-human collaboration.',
@@ -240,18 +246,19 @@ const GRAPH = {
     },
 
     {
-      id: 'framework', label: 'Harness SDD Framework', kind: 'secondary', image: 'assets/icons/framework.svg',
+      id: 'framework', label: 'SMFF', kind: 'secondary', image: 'assets/icons/framework.svg',
       detail: {
-        title: 'Harness SDD Framework', teaser: 'The methodology this very portfolio was built with — and this is a live example of it',
+        poster: { editorial: 'assets/project-cards/project-flow-light.png', industrial: 'assets/project-cards/project-flow-dark.png', url: 'https://github.com/marcmassa/harness-sdd-template' },
+        title: 'SMFF — Small Modular Factory Framework', teaser: 'The methodology this very portfolio was built with — and this is a live example of it',
         status: 'Open-source — living methodology, used to build this site',
         body: 'An open-source template for structuring a repo so AI agents can work in it autonomously, traceably, and verifiably — combining four ideas: Harness Engineering (the repo IS the system — AGENTS.md, specs/, progress/ as shared memory instead of a person\'s head or a chat log), Spec-Driven Development (no code before requirements → design → tasks are written and approved), a Human-in-the-Loop gate (a human reviews and approves every spec before implementation starts — no exceptions, even when the agent disagrees), and Context Engineering (state lives on disk, not in the conversation — a new session reads one distilled file instead of re-deriving history from a growing transcript, which keeps inference cost flat instead of scaling with conversation length). It also standardizes on the emerging AGENTS.md convention for cross-CLI agent instructions, with subagents (harness/spec-author/implementer/reviewer), skills loaded via progressive disclosure, and lifecycle hooks — one manifest (`agentic.json`) rendered into whichever CLI is actually running (Claude Code, Codex, Cursor, Gemini CLI, opencode, Antigravity). This site is a live example, not a demo: every round of feedback in this conversation became a spec update in `specs/portfolio-site/`, reviewed before I (the agent) touched the code — including a local/global steering pilot — `portfolio/` carries its own local guardrails on top of the project\'s global rules.',
         stack: 'Bash · JSON manifest · Python renderer',
         diagrams: [
-          { src: 'assets/diagrams/harness-engineering.svg', caption: 'Harness Engineering — the four pillars' },
-          { src: 'assets/diagrams/sdd-flow.svg', caption: 'Spec-Driven Development — the lifecycle' },
-          { src: 'assets/diagrams/hitl-gate.svg', caption: 'Human-in-the-Loop — the approval gate in detail' },
-          { src: 'assets/diagrams/context-engineering.svg', caption: 'Context engineering — why state lives on disk' },
-          { src: 'assets/diagrams/agent-architecture.svg', caption: 'AI agent standards — AGENTS.md, subagents, hooks' }
+          { src: 'assets/diagrams/harness-engineering.svg', caption: 'Harness Engineering — the four pillars', description: 'The repository is the system, spec-driven development, operational memory, and executable verification.' },
+          { src: 'assets/diagrams/sdd-flow.svg', caption: 'Spec-Driven Development — the lifecycle', description: 'Pending feature, spec_ready, human review and approval, implementation in_progress, and done after check.sh succeeds. Requirements use EARS notation.' },
+          { src: 'assets/diagrams/hitl-gate.svg', caption: 'Human-in-the-Loop — the approval gate in detail', description: 'The spec-author prepares requirements.md, design.md and tasks.md; the human either approves or requests changes and the spec-author resubmits.' },
+          { src: 'assets/diagrams/context-engineering.svg', caption: 'Context engineering — why state lives on disk', description: 'The diagram contrasts re-reading a growing chat transcript with targeting repository files that contain distilled decisions and progress.' },
+          { src: 'assets/diagrams/agent-architecture.svg', caption: 'AI agent standards — AGENTS.md, subagents, hooks', description: 'AGENTS.md and agentic.json coordinate the subagents, skills, hooks and CLI adapters shown in the framework design.' }
         ],
         links: [
           { label: 'Harness Dashboard (companion VS Code extension)', url: 'https://open-vsx.org/extension/marcmassacapo/harness-dashboard-vscode' },
@@ -263,12 +270,15 @@ const GRAPH = {
     {
       id: 'kiro', label: 'Kiro Task Manager', kind: 'secondary', image: 'assets/icons/kiro.svg',
       detail: {
+        poster: { editorial: 'assets/project-cards/project-board-light.png', industrial: 'assets/project-cards/project-board-dark.png', url: 'https://github.com/marcmassa/kiro-task-manager' },
+        diagrams: [ { src: 'assets/diagrams/kiro-workflow.svg', caption: 'Kiro Task Manager — agent-assisted tasks', description: 'Tasks move through the Kanban board. Agents interact via the bundled MCP server, feedback and human review precede closure, and completed tasks feed the productivity view.' } ],
         title: 'Kiro Task Manager', teaser: 'Built during an AWS-Spain Kiro workshop but went beyond',
         status: 'Completed — workshop project, scope went beyond the brief',
         body: 'Kanban-style task management web app with a Spanish-language UI — three columns (Por Hacer / En Progreso / Completadas) plus a productivity analytics dashboard. Single-package monorepo (no separate bundler config); ships its own MCP server.',
         approach: 'Kept to a single-package monorepo with no separate bundler config, to move fast under workshop time pressure — the productivity analytics dashboard and its own bundled MCP server went beyond what the workshop actually asked for.',
         challenge: 'Shipping an MCP server alongside the app itself, inside workshop time constraints, meant learning the protocol hands-on rather than from docs — that experience now directly informs how I evaluate agent tooling at work.',
-        stack: 'Bun · Elysia · React · Tailwind · SQLite'
+        stack: 'Bun · Elysia · React · Tailwind · SQLite',
+        links: [{ label: 'Source on GitHub', url: 'https://github.com/marcmassa/kiro-task-manager' }]
       }
     },
 

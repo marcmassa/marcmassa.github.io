@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 924 356" width="924" height="356" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title id="title">Context engineering — why state lives on disk, not in chat</title><desc id="desc">Comparison of chat-only memory with operational state recorded in repository files.</desc>
+  <rect width="924" height="356" fill="#201B22"/>
+  <rect x="12" y="12" width="900" height="332" fill="none" stroke="#927B8B" stroke-width="1"/>
+  <path d="M12 43V12H43 M19 35V19H35 M881 12H912V43 M889 19H905V35 M12 313V344H43 M19 321V337H35 M881 344H912V313 M889 337H905V321" stroke="#D2AE80" stroke-width="1.5" fill="none"/>
+  <text x="33" y="31" font-family="ui-monospace,monospace" font-size="11" fill="#D2AE80" letter-spacing="1.4">SMFF / FIELD NOTES / 04</text>
+  <path d="M33 40H891" stroke="#927B8B" stroke-width="1"/>
+  <g transform="translate(12 48)">
+  <text x="20" y="26" fill="#F6F0E7" font-size="17" font-weight="700">Context engineering — why state lives on disk, not in chat</text>
+  <text x="20" y="46" fill="#CFC1C8" font-size="11.5">Applied throughout: progress/current.md, specs/&lt;feature&gt;/, feature_list.json.</text>
+
+  <!-- left column: chat-only -->
+  <rect x="20" y="65" width="410" height="170" rx="3" fill="#442E37" stroke="#F5ADB8" stroke-width="1.5"/>
+  <text x="40" y="90" fill="#F5ADB8" font-size="12.5" font-weight="700">Chat-only memory</text>
+  <circle cx="45" cy="112" r="10" fill="none" stroke="#F5ADB8" stroke-width="1.5"/>
+  <circle cx="45" cy="138" r="14" fill="none" stroke="#F5ADB8" stroke-width="1.5"/>
+  <circle cx="45" cy="172" r="18" fill="none" stroke="#F5ADB8" stroke-width="1.5"/>
+  <text x="75" y="116" fill="#CFC1C8" font-size="10.5">Every turn re-sends the</text>
+  <text x="75" y="130" fill="#CFC1C8" font-size="10.5">whole conversation so far</text>
+  <text x="75" y="152" fill="#CFC1C8" font-size="10.5">Context grows unbounded —</text>
+  <text x="75" y="166" fill="#CFC1C8" font-size="10.5">cost and latency scale with it</text>
+  <text x="75" y="188" fill="#CFC1C8" font-size="10.5">The model re-derives past</text>
+  <text x="75" y="202" fill="#CFC1C8" font-size="10.5">decisions from raw transcript</text>
+  <text x="75" y="216" fill="#CFC1C8" font-size="10.5">every single time</text>
+
+  <!-- right column: repo-as-memory -->
+  <rect x="465" y="65" width="415" height="170" rx="3" fill="#293B33" stroke="#91D4B8" stroke-width="1.5"/>
+  <text x="485" y="90" fill="#91D4B8" font-size="12.5" font-weight="700">Repo as memory</text>
+  <rect x="490" y="102" width="16" height="16" rx="3" fill="none" stroke="#91D4B8" stroke-width="1.5"/>
+  <rect x="490" y="128" width="16" height="16" rx="3" fill="none" stroke="#91D4B8" stroke-width="1.5"/>
+  <rect x="490" y="154" width="16" height="16" rx="3" fill="none" stroke="#91D4B8" stroke-width="1.5"/>
+  <text x="518" y="115" fill="#CFC1C8" font-size="10.5">A new session reads one file</text>
+  <text x="518" y="140" fill="#CFC1C8" font-size="10.5">(progress/current.md) instead of</text>
+  <text x="518" y="152" fill="#CFC1C8" font-size="10.5">the whole history</text>
+  <text x="518" y="177" fill="#CFC1C8" font-size="10.5">Cost is flat — a targeted read,</text>
+  <text x="518" y="192" fill="#CFC1C8" font-size="10.5">not a growing transcript</text>
+  <text x="485" y="215" fill="#CFC1C8" font-size="10.5">Decisions are already distilled —</text>
+  <text x="485" y="229" fill="#CFC1C8" font-size="10.5">no re-deriving them from scratch</text>
+</g>
+  <path d="M33 320H891" stroke="#927B8B" stroke-width="1"/>
+  <text x="33" y="336" font-family="ui-monospace,monospace" font-size="10" fill="#CFC1C8" letter-spacing="1">MMC / ENGINEERING IN PRACTICE</text>
+</svg>

@@ -246,6 +246,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function detailHtml(d) {
       let html = '<h2 id="focus-title">' + d.detail.title + '</h2><p class="teaser">' + d.detail.teaser + '</p>';
       if (d.detail.status) html += '<span class="status-badge">' + d.detail.status + '</span>';
+      html += ProjectArtwork.poster(d.detail);
       if (d.detail.timeline) {
         d.detail.timeline.forEach(job => {
           html += '<div class="job"><div class="job-role">' + job.role + '</div>' +
@@ -257,12 +258,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       if (d.detail.approach) html += '<div class="skill-group-label mono">Approach</div><p>' + d.detail.approach + '</p>';
       if (d.detail.challenge) html += '<div class="skill-group-label mono">Challenge &amp; lesson</div><p>' + d.detail.challenge + '</p>';
-      if (d.detail.diagrams) {
-        html += d.detail.diagrams.map(dg =>
-          '<figure class="card-diagram-fig"><img class="card-diagram" src="' + dg.src + '" alt="' + dg.caption + '" loading="lazy">' +
-          '<figcaption>' + dg.caption + '</figcaption></figure>'
-        ).join('');
-      }
+      html += ProjectArtwork.diagrams(d.detail);
       if (d.detail.skillsList) {
         html += '<ul class="skills-list">' + d.detail.skillsList.map(s =>
           '<li><strong>' + s.name + '</strong><span>' + s.note + '</span></li>'

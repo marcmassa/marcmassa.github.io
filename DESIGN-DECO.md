@@ -29,3 +29,9 @@ python tests/overview_viewport.py
 ```
 
 Set `CHROMIUM_EXECUTABLE` if supplying a compatible Chromium binary, and `OVERVIEW_SCREENSHOTS` to save local visual evidence. The test checks ring center/radius after pan and zoom, viewport/frame sizing, hover clearing, List/Graph and detail closure, and full-graph restoration at four desktop/mobile viewport and theme/motion combinations.
+
+## Project gallery and technical artwork
+
+The four public-repository posters link directly to the original GitHub repositories and switch with the Edition selector. The five existing framework SVGs retain all their original text, nodes and connections, with a warmer Editorial palette, angular framing and an Industrial counterpart. Five additional conceptual sketches illustrate Talayot, OpenLab, Proxffic, Harness Dashboard and Kiro Task Manager from the existing public portfolio descriptions; they are illustrative, not measured deployments or runtime traces. SMFF is the new public display name; the existing graph ID, repo slug, topology and project content remain intact.
+
+The shared artwork renderer is used by graph detail cards and the accessible list. Each technical figure has a native textual explanation and a full-size link, especially useful on small screens. All artwork is local and no tracker or external image service is needed. Optional offline test: `python tests/project_artwork.py` (same Playwright setup as above). Verify both editions, four repository links, ten diagram assets, the List view and the Projects → SMFF drill-down on desktop and mobile.
