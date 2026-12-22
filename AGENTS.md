@@ -22,10 +22,13 @@ and git-tracked.
    (confirmed by Marc 2026-08-23, after a draft sentence briefly did this).
 3. **No salary, interview-prep, or negotiation content, ever.** This directory is
    public. That material stays out of git entirely.
-4. **Visual identity is locked to the established brand**: dark navy background,
-   node-graph motif (teal "platform" nodes, amber `#E0A94A` "AI" nodes), memoji
-   avatar. Match `kofi-cover.html`'s Canvas approach rather than inventing a new
-   visual language.
+4. **Visual direction (Marc, 2026-12-22):** Editorial Deco (A) is the default
+   for the portfolio exploration (warm ivory, plum and restrained brass;
+   geometric display face in headings). Keep Industrial Deco (B) available
+   as an alternate, with graphite/plum surfaces. Preserve the neuronal graph,
+   its node and edge semantics, and equivalent List navigation. Logo artwork
+   in this candidate is provisional: finalize typography/licensing before
+   publication. Use no game artwork or private source material.
 5. **Before every commit**, mentally re-run R2/R5.5 from
    `CV/specs/portfolio-site/requirements.md`: does this commit contain anything
    private, or anything copied verbatim from `marc/`/`mama/`? If unsure, don't commit.
