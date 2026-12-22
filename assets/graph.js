@@ -118,12 +118,38 @@ document.addEventListener('DOMContentLoaded', function () {
     let overview = window.matchMedia('(max-width: 760px)').matches;
     const visibleGraph = () => cy.elements(':visible');
     let fullPositions = null;
+    let overviewRadius = 0;
+    const graphPanel = document.getElementById('graph-panel');
+    const graphContainer = document.getElementById('cy');
+    function syncOverviewGuides() {
+      if (!overview || graphPanel.hidden) return;
+      const center = cy.getElementById('hub').renderedPosition();
+      const radius = overviewRadius * cy.zoom();
+      graphContainer.style.setProperty('--guide-x', center.x + 'px');
+      graphContainer.style.setProperty('--guide-y', center.y + 'px');
+      graphContainer.style.setProperty('--guide-inner', radius * 0.63 + 'px');
+      graphContainer.style.setProperty('--guide-outer', radius + 'px');
+    }
+    cy.on('pan zoom resize', syncOverviewGuides);
+    // Observe the actual flex panel as the header wraps or viewport changes.
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(() => {
+        if (!graphPanel.hidden) { cy.resize(); syncOverviewGuides(); }
+      });
+      observer.observe(graphPanel);
+    }
     function fitVisible() {
-      if (!document.getElementById('graph-panel').hidden) cy.fit(visibleGraph(), window.matchMedia('(max-width: 760px)').matches ? 30 : 64);
+      if (!graphPanel.hidden) {
+        cy.fit(visibleGraph(), window.matchMedia('(max-width: 760px)').matches ? 30 : 64);
+        syncOverviewGuides();
+      }
     }
     function applyScope() {
       if (fitTimer !== null) clearTimeout(fitTimer);
       if (fullLayout) { fullLayout.stop(); fullLayout = null; }
+      // Preserve the deterministic radial arrangement in Overview; the full
+      // graph retains node dragging and the Overview still supports pan/zoom.
+      cy.autoungrabify(overview);
       cy.batch(() => {
         cy.elements().removeClass('dim highlight');
         cy.nodes().forEach(n => {
@@ -133,7 +159,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (overview) {
           if (!fullPositions) fullPositions = Object.fromEntries(cy.nodes().map(n => [n.id(), {...n.position()}]));
           const primary = cy.nodes('[kind="primary"]');
-          const radius = window.matchMedia('(max-width: 760px)').matches ? 145 : 225;
+          const radius = overviewRadius = window.matchMedia('(max-width: 760px)').matches ? 145 : 225;
           cy.getElementById('hub').position({x:0,y:0});
           primary.forEach((n,i) => {
             const angle = -Math.PI/2 + i * 2*Math.PI/primary.length;
@@ -146,7 +172,7 @@ document.addEventListener('DOMContentLoaded', function () {
       });
       scope.textContent = 'Overview';
       scope.setAttribute('aria-pressed', String(overview));
-      document.getElementById('graph-panel').dataset.overview = String(overview);
+      graphPanel.dataset.overview = String(overview);
       if (overview) {
         fitVisible();
       } else {
@@ -157,6 +183,10 @@ document.addEventListener('DOMContentLoaded', function () {
         if (colaAvailable && !reduceMotion) fitTimer = setTimeout(fitVisible, 900);
       }
     }
+    document.addEventListener('graph-panel-shown', () => {
+      cy.resize();
+      fitVisible();
+    });
     scope.addEventListener('click', () => { overview = !overview; applyScope(); });
     applyScope();
   });
@@ -373,10 +403,15 @@ document.addEventListener('DOMContentLoaded', function () {
       cy.elements().not(neighborhood).addClass('dim');
       neighborhood.addClass('highlight');
     });
-    cy.on('mouseout', 'node', () => {
+    function clearHover() {
       hideTooltip();
       cy.elements().removeClass('dim highlight');
-    });
+    }
+    cy.on('mouseout', 'node', clearHover);
+    cy.on('pan zoom', clearHover);
+    cy.on('tap', evt => { if (evt.target === cy) clearHover(); });
+    document.getElementById('cy').addEventListener('pointerleave', clearHover);
+    window.addEventListener('blur', clearHover);
     cy.on('mousemove', 'node', (evt) => showTooltip(evt.target, evt));
 
     cy.on('tap', 'node', (evt) => {
@@ -391,8 +426,5 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     window.addEventListener('resize', () => { if (cy) cy.resize(); });
-    // R10: the graph panel can be hidden/shown via the Graph/List tabs — Cytoscape
-    // needs an explicit resize+fit when its container goes from display:none back to visible.
-    document.addEventListener('graph-panel-shown', () => { if (cy) { cy.resize(); cy.fit(cy.elements(':visible'), 54); } });
   }
 });
