@@ -36,7 +36,7 @@ const GRAPH = {
             bullets: [
               'CI/CD automation (Jenkins/GitLab) platform to deploy in cloud native or monoliths',
               'Created SecurIT and Hypermove (see Projects)',
-              'Fixed the finOps improving reliability and increasing clients to the platform which went from negative to positive numbres.',
+              'Fixed the finOps improving reliability and increasing clients to the platform which went from negative to positive numbers.',
               'Mentoring new members to avoid siloing and improve the onboarding process'
             ]
           },
@@ -158,12 +158,12 @@ const GRAPH = {
     {
       id: 'securit', label: 'SecurIT', kind: 'secondary', image: 'assets/icons/securit.svg',
       detail: {
-        title: 'SecurIT', teaser: 'Sole developer, end-to-end — adopted across 30+ teams at Indra',
+        title: 'SecurIT (Talayot’s original phase)', teaser: 'Sole developer, end-to-end — adopted across 25+ teams at Indra',
         status: 'Production — actively maintained, sole developer',
         body: 'Kubernetes-native DevSecOps compliance platform centralizing every analysis and test result of a product — SonarQube, Trivy, SBOM (CycloneDX/SPDX), Dependency-Check — into a single place. AI-powered (Google ADK/Gemini) license mitigation.',
         approach: 'Each scanner writes into a common schema in PostgreSQL, so one dashboard reasons over SAST, SCA, and SBOM data without re-implementing any of the underlying tools. The AI licensing-mitigation layer runs as a bounded advisory step, not an autonomous approver — every suggestion is reviewed by a human before it reaches a merge.',
-        challenge: 'Getting 30+ teams to trust one source of truth meant the schema had to survive scanner version drift without breaking dashboards — solved by normalizing each tool\'s raw output into a stable internal format at ingestion time, so upstream tool changes never leak into the UI.',
-        stack: 'Python · TypeScript · React · PostgreSQL · Kubernetes', metric: 'Adopted across 30+ product teams at Indra — review cycles cut from days to hours'
+        challenge: 'Getting 25+ teams to trust one source of truth meant the schema had to survive scanner version drift without breaking dashboards — solved by normalizing each tool\'s raw output into a stable internal format at ingestion time, so upstream tool changes never leak into the UI.',
+        stack: 'Python · TypeScript · React · PostgreSQL · Kubernetes', metric: 'Adopted across 25+ product teams at Indra — review cycles cut from days to hours'
       }
     },
     
@@ -171,7 +171,7 @@ const GRAPH = {
       id: 'talayot', label: 'Talayot', kind: 'secondary', flagship: true, image: 'assets/icons/talayot-mark-small.svg',
       detail: {
         diagrams: [ { src: 'assets/diagrams/talayot-evidence.svg', caption: 'Talayot — release evidence', description: 'Existing scanner reports are normalized into one findings model, findings are closed by recorded decisions, and the release freezes the findings, SBOM, OpenVEX and original reports in a hashed evidence package.' } ],
-        title: 'Talayot', teaser: 'Personal project — SecurIT\'s successor, rebuilt as a self-hosted product',
+        title: 'Talayot', teaser: 'Evolution of SecurIT into a self-hosted product after Indra',
         status: 'v2.0.0 released — actively developed, sole developer',
         body: 'Self-hosted platform that turns the security reports a team already produces — SBOM (CycloneDX/SPDX), Trivy, Grype, SonarQube, SARIF, Dependency-Check — into the evidence behind each software release: what was analysed, who decided what and why, and a frozen, hashed package to hand to the customer.',
         approach: 'Reports are recognised by their content, not their file name, and normalised into one findings model in PostgreSQL. Every finding is closed by a recorded decision — reason, author, expiry — rather than a status flag. A release freezes all of it into an evidence package: the findings, an SBOM, an OpenVEX document and the original reports, each with its SHA-256.',
@@ -204,14 +204,12 @@ const GRAPH = {
       detail: {
         poster: { editorial: 'assets/project-cards/project-map-light.png', industrial: 'assets/project-cards/project-map-dark.png', url: 'https://github.com/marcmassa/proxffic' },
         diagrams: [ { src: 'assets/diagrams/proxffic-simulation.svg', caption: 'Proxffic — conceptual mobility simulation', description: 'Road network and scenario inputs feed the simulator; control options include traffic light policies and diversions, and the citizen view displays simulated alerts and alternative-route links. This is a prototype, not a deployed traffic-control system.' } ],
-        title: 'Proxffic', teaser: 'GDG Mallorca hackathon — a real-time traffic control centre for Palma and Mallorca',
-        status: 'Open source (MIT) — public demo',
+        title: 'Proxffic', teaser: 'GDG Mallorca hackathon — a simulated traffic control centre for Palma and Mallorca',
+        status: 'Open source (MIT) — simulation prototype; hosted demo currently paused',
         body: 'Simulates the road network of Palma and the rest of Mallorca, detects bottlenecks, regulates traffic lights (manual, fast discharge of a saturated junction, queue-pressure adaptive and corridor green waves) and diverts traffic with variable message signs, across five scenarios from the morning rush to rain on the Ma-20. An installable citizen view shows live alerts, says who ordered each diversion and hands the alternative route to Google Maps or Apple Maps, and from the phone to Android Auto or CarPlay.',
         approach: 'With a Google key, each corridor follows the real street geometry from the Routes API, split into normal, slow and jammed stretches, and the measured delay feeds the simulation. Without one, a vector map of its own keeps the demo working for anyone, with no sign-up.',
         stack: 'TypeScript · React · Vite · Express · WebSockets · Google Maps Platform',
         links: [
-          { label: 'Control panel', url: 'https://proxffic.vercel.app' },
-          { label: 'Citizen view', url: 'https://proxffic.vercel.app/ciutada/' },
           { label: 'Source on GitHub', url: 'https://github.com/marcmassa/proxffic' }
         ]
       }
@@ -234,10 +232,10 @@ const GRAPH = {
       detail: {
         poster: { editorial: 'assets/project-cards/project-graph-light.png', industrial: 'assets/project-cards/project-graph-dark.png', url: 'https://github.com/marcmassa/harness-manager' },
         diagrams: [ { src: 'assets/diagrams/harness-dashboard.svg', caption: 'Harness Dashboard — architecture visibility', description: 'The developer opens a workspace, discovers agent architecture and specifications, visualizes relationships in the IDE, and navigates to source and specs for review.' } ],
-        title: 'Harness Dashboard', teaser: 'Creator & maintainer — 2.3k+ installs on Open-VSX',
+        title: 'Harness Dashboard', teaser: 'Creator & maintainer — distributed on Open VSX',
         status: 'Open-source — actively maintained',
-        body: 'VS Code/IDE extension for visualizing and developing AI architectures on a graphical whiteboard. Part of the open-source Harness SDD Framework — a spec-driven development template for structured AI-human collaboration.',
-        stack: 'TypeScript', metric: '2.3k+ installs on Open-VSX',
+        body: 'VS Code/IDE extension for visualizing and developing AI architectures on a graphical whiteboard. Companion to SMFF (Small Modular Factory Framework), a spec-driven delivery framework for structured AI-human collaboration.',
+        stack: 'TypeScript', metric: '5,056 Open VSX downloads (23 Dec 2026)',
         links: [
           { label: 'View on Open-VSX', url: 'https://open-vsx.org/extension/marcmassacapo/harness-dashboard-vscode' },
           { label: 'Source on GitHub', url: 'https://github.com/marcmassa/harness-manager' }
@@ -251,7 +249,7 @@ const GRAPH = {
         poster: { editorial: 'assets/project-cards/project-flow-light.png', industrial: 'assets/project-cards/project-flow-dark.png', url: 'https://github.com/marcmassa/harness-sdd-template' },
         title: 'SMFF — Small Modular Factory Framework', teaser: 'The methodology this very portfolio was built with — and this is a live example of it',
         status: 'Open-source — living methodology, used to build this site',
-        body: 'An open-source template for structuring a repo so AI agents can work in it autonomously, traceably, and verifiably — combining four ideas: Harness Engineering (the repo IS the system — AGENTS.md, specs/, progress/ as shared memory instead of a person\'s head or a chat log), Spec-Driven Development (no code before requirements → design → tasks are written and approved), a Human-in-the-Loop gate (a human reviews and approves every spec before implementation starts — no exceptions, even when the agent disagrees), and Context Engineering (state lives on disk, not in the conversation — a new session reads one distilled file instead of re-deriving history from a growing transcript, which keeps inference cost flat instead of scaling with conversation length). It also standardizes on the emerging AGENTS.md convention for cross-CLI agent instructions, with subagents (harness/spec-author/implementer/reviewer), skills loaded via progressive disclosure, and lifecycle hooks — one manifest (`agentic.json`) rendered into whichever CLI is actually running (Claude Code, Codex, Cursor, Gemini CLI, opencode, Antigravity). This site is a live example, not a demo: every round of feedback in this conversation became a spec update in `specs/portfolio-site/`, reviewed before I (the agent) touched the code — including a local/global steering pilot — `portfolio/` carries its own local guardrails on top of the project\'s global rules.',
+        body: 'An open-source template for structuring a repo so AI agents can work in it autonomously, traceably, and verifiably — combining four ideas: Harness Engineering (the repo IS the system — AGENTS.md, specs/, progress/ as shared memory instead of a person\'s head or a chat log), Spec-Driven Development (no code before requirements → design → tasks are written and approved), a Human-in-the-Loop gate (a human reviews and approves every spec before implementation starts — no exceptions, even when the agent disagrees), and Context Engineering (state lives on disk, not in the conversation — a new session reads one distilled file instead of re-deriving history from a growing transcript, which reduces the need to reread the full conversation). It also standardizes on the emerging AGENTS.md convention for cross-CLI agent instructions, with subagents (harness/spec-author/implementer/reviewer), skills loaded via progressive disclosure, and lifecycle hooks — one manifest (`agentic.json`) rendered into whichever CLI is actually running (Claude Code, Codex, Cursor, Gemini CLI, opencode, Antigravity). This site is a practical example of the methodology: its public repository documents local guardrails and contains reviewable changes and regression tests.',
         stack: 'Bash · JSON manifest · Python renderer',
         diagrams: [
           { src: 'assets/diagrams/harness-engineering.svg', caption: 'Harness Engineering — the four pillars', description: 'The repository is the system, spec-driven development, operational memory, and executable verification.' },
