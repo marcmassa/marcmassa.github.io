@@ -1,28 +1,24 @@
-# marcmassa.dev (portfolio)
+# Marc Massa Capó — portfolio
 
-Personal portfolio — static HTML/CSS/JS, no build step.
+Personal portfolio with interactive graph navigation and an equivalent text List view. Static HTML, CSS and JavaScript; no build step.
+
+**Live site:** [marcmassa.github.io](https://marcmassa.github.io/)
 
 ## Local preview
 
-Open `index.html` directly in a browser, or serve it locally:
+Open `index.html` directly in a browser, or serve this repository locally:
 
-```bash
+```sh
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-## Deploy (GitHub Pages)
+## Visual editions
 
-1. Create a new **public** GitHub repo (e.g. `marcmassa/portfolio` or `marcmassa/marcmassa.github.io`).
-2. `git remote add origin <repo-url>`
-3. `git add . && git commit -m "Initial portfolio" && git push -u origin master`
-4. In the repo's **Settings → Pages**, set source to `Deploy from branch`, branch `master`, folder `/ (root)`.
-5. The site publishes at `https://<username>.github.io/<repo>/` (or `https://<username>.github.io/` if the repo is named `<username>.github.io`).
+Use the Edition control to switch between Editorial (default) and Industrial. The Graph and List controls expose the same projects and professional information.
 
-## Before the first deploy
+## Deployment
 
-Two placeholders in `assets/content.js` need filling in:
-- `links.linkedin` — your LinkedIn profile URL.
-- `links.cv` — a link to a **public-safe** CV copy placed inside this repo (never link to `../marc/` — that directory is private and outside this repo on purpose).
+This repository publishes via GitHub Pages from the `master` branch. Changes should be reviewed in a pull request before merging.
 
-See `AGENTS.md` for the hard rules this repo operates under (repo isolation, no PII, no salary/negotiation content).
+See `AGENTS.md` for the repository's public-content, accessibility and design rules.
