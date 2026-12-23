@@ -345,7 +345,7 @@ const GRAPH = {
         title: 'CI/CD & Version Control', teaser: 'Pipeline automation across every project',
         body: 'Click a connected node for how each one shows up in my work.',
         skillsList: [
-          { name: 'Jenkins', note: 'Pipeline automation — helped cut GCP Cloud Run costs 30% at Indra' },
+          { name: 'Jenkins', note: 'CI/CD pipeline automation at Indra, primarily for Kubernetes deployments' },
           { name: 'GitLab CI', note: 'Pipeline automation across Indra projects, alongside Jenkins' },
           { name: 'GitHub Actions', note: 'CI/CD for open-source projects, including Harness Dashboard' },
           { name: 'Azure DevOps', note: 'Pipelines and work-item tracking on Microsoft\'s DevOps suite' }
