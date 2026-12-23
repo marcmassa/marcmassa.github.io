@@ -158,12 +158,12 @@ const GRAPH = {
     {
       id: 'securit', label: 'SecurIT', kind: 'secondary', image: 'assets/icons/securit.svg',
       detail: {
-        title: 'SecurIT', teaser: 'Sole developer, end-to-end — adopted across 30+ teams at Indra',
+        title: 'SecurIT (Talayot’s original phase)', teaser: 'Sole developer, end-to-end — adopted across 25+ teams at Indra',
         status: 'Production — actively maintained, sole developer',
         body: 'Kubernetes-native DevSecOps compliance platform centralizing every analysis and test result of a product — SonarQube, Trivy, SBOM (CycloneDX/SPDX), Dependency-Check — into a single place. AI-powered (Google ADK/Gemini) license mitigation.',
         approach: 'Each scanner writes into a common schema in PostgreSQL, so one dashboard reasons over SAST, SCA, and SBOM data without re-implementing any of the underlying tools. The AI licensing-mitigation layer runs as a bounded advisory step, not an autonomous approver — every suggestion is reviewed by a human before it reaches a merge.',
-        challenge: 'Getting 30+ teams to trust one source of truth meant the schema had to survive scanner version drift without breaking dashboards — solved by normalizing each tool\'s raw output into a stable internal format at ingestion time, so upstream tool changes never leak into the UI.',
-        stack: 'Python · TypeScript · React · PostgreSQL · Kubernetes', metric: 'Adopted across 30+ product teams at Indra — review cycles cut from days to hours'
+        challenge: 'Getting 25+ teams to trust one source of truth meant the schema had to survive scanner version drift without breaking dashboards — solved by normalizing each tool\'s raw output into a stable internal format at ingestion time, so upstream tool changes never leak into the UI.',
+        stack: 'Python · TypeScript · React · PostgreSQL · Kubernetes', metric: 'Adopted across 25+ product teams at Indra — review cycles cut from days to hours'
       }
     },
     
@@ -171,7 +171,7 @@ const GRAPH = {
       id: 'talayot', label: 'Talayot', kind: 'secondary', flagship: true, image: 'assets/icons/talayot-mark-small.svg',
       detail: {
         diagrams: [ { src: 'assets/diagrams/talayot-evidence.svg', caption: 'Talayot — release evidence', description: 'Existing scanner reports are normalized into one findings model, findings are closed by recorded decisions, and the release freezes the findings, SBOM, OpenVEX and original reports in a hashed evidence package.' } ],
-        title: 'Talayot', teaser: 'Personal project — SecurIT\'s successor, rebuilt as a self-hosted product',
+        title: 'Talayot', teaser: 'Evolution of SecurIT into a self-hosted product after Indra',
         status: 'v2.0.0 released — actively developed, sole developer',
         body: 'Self-hosted platform that turns the security reports a team already produces — SBOM (CycloneDX/SPDX), Trivy, Grype, SonarQube, SARIF, Dependency-Check — into the evidence behind each software release: what was analysed, who decided what and why, and a frozen, hashed package to hand to the customer.',
         approach: 'Reports are recognised by their content, not their file name, and normalised into one findings model in PostgreSQL. Every finding is closed by a recorded decision — reason, author, expiry — rather than a status flag. A release freezes all of it into an evidence package: the findings, an SBOM, an OpenVEX document and the original reports, each with its SHA-256.',
